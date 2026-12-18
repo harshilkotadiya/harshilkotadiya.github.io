@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harshil Kotadiya — Electrical Engineering Portfolio</title>
+<meta name="description" content="Harshil Kotadiya — Electrical Engineering undergraduate working on power systems, power electronics, energy storage and industrial automation. Ahmedabad, India.">
+<meta name="theme-color" content="#07090a">
+<meta property="og:title" content="Harshil Kotadiya — Electrical Engineering Portfolio">
+<meta property="og:description" content="Engineering energy for what’s next. An interactive 3D portfolio of an Electrical Engineering undergraduate.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090a'/%3E%3Cpath d='M18 3 7 18h7l-2 11 12-17h-8z' fill='%23c4ff3a'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles3.css">
+
+<script>document.documentElement.classList.add('js');</script>
+<!-- Three.js is loaded from a free CDN (jsDelivr). Change the version here if you ever want to. -->
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+
+<body data-section="hero">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Fixed 3D world: one electrical network that the camera travels through as you scroll -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="bg-fallback" aria-hidden="true"></div>
+
+<!-- Global energy line: fills as you scroll through the network -->
+<div class="progress" aria-hidden="true"><i></i></div>
+<nav class="rail" aria-label="Page sections">
+  <ol>
+    <li><a href="#hero" data-rail="hero"><span>Intro</span></a></li>
+    <li><a href="#about" data-rail="about"><span>About</span></a></li>
+    <li><a href="#projects" data-rail="projects"><span>Projects</span></a></li>
+    <li><a href="#skills" data-rail="skills"><span>Skills</span></a></li>
+    <li><a href="#experience" data-rail="experience"><span>Experience</span></a></li>
+    <li><a href="#contact" data-rail="contact"><span>Contact</span></a></li>
+  </ol>
+  <i class="rail__fill"></i>
+</nav>
+
+<header class="nav">
+  <a class="nav__logo" href="#hero" aria-label="Harshil Kotadiya — home">
+    <svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path d="M18 3 7 18h7l-2 11 12-17h-8z" fill="currentColor"/></svg>
+    <span>Harshil Kotadiya</span>
+  </a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle menu"><i></i><i></i></button>
+  <ul class="nav__links" id="navlinks">
+    <li><a href="#about" data-nav="about">About</a></li>
+    <li><a href="#projects" data-nav="projects">Projects</a></li>
+    <li><a href="#skills" data-nav="skills">Skills</a></li>
+    <li><a href="#experience" data-nav="experience">Experience</a></li>
+    <li><a href="#contact" data-nav="contact">Contact</a></li>
+  </ul>
+</header>
+
+<!-- Technical label shown when hovering a transmission tower in the hero -->
+<div id="tower-label" class="tower-label mono" aria-hidden="true">
+  <b>HV TRANSMISSION / POWER SYSTEMS</b>
+</div>
+
+<noscript><p class="noscript">JavaScript is turned off, so the 3D scenes are unavailable. The content below is still readable.</p></noscript>
+
+<main id="main">
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" id="hero" data-section="hero" aria-label="Introduction">
+    <div class="hero__inner">
+      <p class="eyebrow mono reveal">PORTFOLIO · POWER SYSTEMS · POWER ELECTRONICS · ENERGY STORAGE</p>
+      <h1 class="hero__name reveal"><span>Harshil</span> <span>Kotadiya</span></h1>
+      <p class="hero__role reveal">Electrical Engineering Undergraduate</p>
+      <p class="hero__tag reveal">Engineering energy for what’s next.</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <ul class="hero__status mono" aria-label="Status">
+      <li><i class="dot"></i>SYSTEM ONLINE</li>
+      <li>AHMEDABAD · IN</li>
+      <li>B.E. ELECTRICAL · 2028</li>
+      <li class="hint">MOVE CURSOR · HOVER A TOWER</li>
+    </ul>
+  </section>
+
+  <div class="wire" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="wire__base" d="M0 20H360L400 8H800L840 20H1200"/><path class="wire__pulse" pathLength="1000" d="M0 20H360L400 8H800L840 20H1200"/></svg></div>
+
+  <!-- ============================ ABOUT ============================ -->
+  <section class="sec sec--grid" id="about" data-section="about" aria-labelledby="about-h">
+    <div class="datafield" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__idx mono">01 / ABOUT</p>
+        <h2 id="about-h">Where the maths meets hardware</h2>
+      </header>
+      <div class="about">
+        <div class="about__text reveal">
+          <p>I’m an Electrical Engineering undergraduate at L.D. College of Engineering in Ahmedabad, graduating in 2028. I like the part of electrical engineering where something physical has to work — a coil that has to heat, a rotor that has to store energy, a breaker that has to trip exactly when it should.</p>
+          <p>My projects so far cover power electronics, energy storage and protection, plus an Arduino-based radar for the sensing and control side. I’m currently a Tech Intern (Electrical) at League Consultancy, and I’m drawn towards power systems, industrial automation and renewable energy.</p>
+          <!-- EDIT: adjust this copy so it sounds like you. -->
+        </div>
+        <dl class="facts mono reveal">
+          <div><dt>Name</dt><dd>Harshil Kotadiya</dd></div>
+          <div><dt>Location</dt><dd>Ahmedabad, Gujarat, India</dd></div>
+          <div><dt>Education</dt><dd>B.E. Electrical Engineering<br>L.D. College of Engineering<br>Expected 2028</dd></div>
+          <div><dt>Current role</dt><dd>Tech Intern (Electrical)<br>League Consultancy</dd></div>
+          <div><dt>Languages</dt><dd>English · Hindi · Gujarati</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="wire" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="wire__base" d="M0 20H200L240 8H640L680 20H1200"/><path class="wire__pulse" pathLength="1000" d="M0 20H200L240 8H640L680 20H1200"/></svg></div>
+
+  <!-- ============================ PROJECTS ============================ -->
+  <section class="sec" id="projects" data-section="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__idx mono">02 / PROJECTS</p>
+        <h2 id="projects-h">Four systems, four micro-grids</h2>
+        <p class="sec__lede">Each project runs as a live 3D model. Hover it (or tap <em>Energize</em> on touch screens) to put it under load.</p>
+      </header>
+
+      <!-- Project 1 -->
+      <article class="project reveal" data-scene="induction">
+        <div class="project__stage" role="img" aria-label="Animated 3D model of an induction coil heating a metal workpiece">
+          <canvas aria-hidden="true"></canvas>
+          <div class="stage__fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="tag" style="--x:62%;--y:10%">35 kW</span>
+          <span class="tag" style="--x:3%;--y:66%">IGBT INVERTER</span>
+          <span class="tag" style="--x:50%;--y:80%">RESONANT TANK CIRCUIT</span>
+          <div class="hud mono"><i class="led"></i><span data-status>STANDBY</span></div>
+        </div>
+        <div class="project__body">
+          <p class="kicker mono">PROJECT 01 · POWER ELECTRONICS</p>
+          <h3>Industrial Induction Boiler</h3>
+          <p>Designing a 35 kW induction heating system using resonant tank circuits and IGBT-based power conversion.</p>
+          <ul class="chips mono"><li>IGBT inverter</li><li>Resonant tank</li><li>Induction heating</li></ul>
+          <button class="btn btn--small" type="button" data-demo aria-pressed="false">Energize</button>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project project--flip reveal" data-scene="flywheel">
+        <div class="project__stage" role="img" aria-label="Animated 3D model of a flywheel rotor spinning inside a transparent housing">
+          <canvas aria-hidden="true"></canvas>
+          <div class="stage__fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="tag" style="--x:4%;--y:10%">FESS</span>
+          <span class="tag" style="--x:66%;--y:10%">3,600 RPM</span>
+          <span class="tag" style="--x:4%;--y:56%">ENERGY STORAGE</span>
+          <span class="tag" style="--x:66%;--y:58%">CHARGING</span>
+          <div class="hud mono">
+            <span>RPM <b data-rpm>0</b></span>
+            <span class="bar" title="Energy charge"><i data-charge></i></span>
+            <span><b data-pct>0%</b></span>
+            <span data-status>STANDBY</span>
+          </div>
+        </div>
+        <div class="project__body">
+          <p class="kicker mono">PROJECT 02 · ENERGY STORAGE</p>
+          <h3>Flywheel Energy Storage System</h3>
+          <p>Developing a flywheel-based energy-storage system for renewable-energy applications.</p>
+          <ul class="chips mono"><li>FESS</li><li>Renewable energy</li><li>Energy storage</li></ul>
+          <button class="btn btn--small" type="button" data-demo aria-pressed="false">Energize</button>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="project reveal" data-scene="mcb">
+        <div class="project__stage" role="img" aria-label="Animated 3D model of a miniature circuit breaker tripping and resetting">
+          <canvas aria-hidden="true"></canvas>
+          <div class="stage__fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="tag" data-tag="overload" style="--x:3%;--y:16%">OVERLOAD PROTECTION</span>
+          <span class="tag" data-tag="short" style="--x:3%;--y:30%">SHORT-CIRCUIT PROTECTION</span>
+          <div class="hud mono"><i class="led"></i><span data-status>ON</span></div>
+        </div>
+        <div class="project__body">
+          <p class="kicker mono">PROJECT 03 · PROTECTION</p>
+          <h3>Miniature Circuit Breaker Model</h3>
+          <p>Designed an MCB demonstration model to study overload and short-circuit protection.</p>
+          <ul class="chips mono"><li>Overload protection</li><li>Short-circuit protection</li></ul>
+          <button class="btn btn--small" type="button" data-demo aria-pressed="false">Trip it</button>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="project project--flip reveal" data-scene="radar">
+        <div class="project__stage" role="img" aria-label="Animated 3D model of a servo-mounted ultrasonic radar sweeping and detecting objects">
+          <canvas aria-hidden="true"></canvas>
+          <div class="stage__fallback" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="tag" style="--x:4%;--y:10%">ULTRASONIC SENSOR</span>
+          <span class="tag" style="--x:62%;--y:10%">SERVO · 180° SWEEP</span>
+          <div class="hud mono"><i class="led"></i><span data-status>SCANNING</span><span>ANGLE <b data-angle>000°</b></span></div>
+        </div>
+        <div class="project__body">
+          <p class="kicker mono">PROJECT 04 · SENSING &amp; CONTROL</p>
+          <h3>Ultrasonic Radar System</h3>
+          <p>Built an Arduino-based radar system using ultrasonic sensors and a servo motor for real-time object detection.</p>
+          <ul class="chips mono"><li>Arduino</li><li>Ultrasonic sensor</li><li>Servo motor</li></ul>
+          <button class="btn btn--small" type="button" data-demo aria-pressed="false">Boost scan</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="wire" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="wire__base" d="M0 20H500L540 8H900L940 20H1200"/><path class="wire__pulse" pathLength="1000" d="M0 20H500L540 8H900L940 20H1200"/></svg></div>
+
+  <!-- ============================ SKILLS ============================ -->
+  <section class="sec" id="skills" data-section="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__idx mono">03 / SKILLS</p>
+        <h2 id="skills-h">Control panel</h2>
+        <p class="sec__lede">Hover a module to energise its circuit trace. Click to latch it on.</p>
+      </header>
+      <div class="panel reveal">
+        <div class="panel__head mono">
+          <span>MAIN PANEL · SKILLS BUS</span>
+          <span class="panel__tools">
+            <span>ENERGIZED <b id="skillCount">0</b>/14</span>
+            <button class="btn btn--small" type="button" id="energizeAll" aria-pressed="false">Energize all</button>
+          </span>
+        </div>
+        <div class="bays" id="bays">
+          <noscript>
+            <p style="padding:1rem">MATLAB · Simulink · KiCad · PLC Programming · C · HTML · CSS · JavaScript · Power Systems · Electrical Machines · Power Electronics · Industrial Automation · Renewable Energy · Energy Storage</p>
+          </noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wire" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="wire__base" d="M0 20H120L160 8H520L560 20H1200"/><path class="wire__pulse" pathLength="1000" d="M0 20H120L160 8H520L560 20H1200"/></svg></div>
+
+  <!-- ============================ EXPERIENCE ============================ -->
+  <section class="sec sec--grid" id="experience" data-section="experience" aria-labelledby="exp-h">
+    <div class="datafield" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__idx mono">04 / EXPERIENCE</p>
+        <h2 id="exp-h">Operations log</h2>
+      </header>
+      <ol class="tl">
+        <li class="tl__item reveal">
+          <div class="tl__meta mono"><span>NODE 01</span><span class="state state--on">IN SERVICE</span></div>
+          <div class="tl__card">
+            <h3>Tech Intern (Electrical)</h3>
+            <p class="tl__org mono">League Consultancy</p>
+            <p>Working as a technical intern on the electrical side of the business.</p>
+            <!-- EDIT: add two or three lines about what you actually work on here. -->
+          </div>
+        </li>
+        <li class="tl__item reveal">
+          <div class="tl__meta mono"><span>NODE 02</span><span class="state state--prog">IN PROGRESS</span></div>
+          <div class="tl__card">
+            <h3>B.E. Electrical Engineering</h3>
+            <p class="tl__org mono">L.D. College of Engineering · Expected 2028</p>
+            <p>Undergraduate degree covering power systems, electrical machines, power electronics and control.</p>
+          </div>
+        </li>
+        <li class="tl__item reveal">
+          <div class="tl__meta mono"><span>NODE 03</span><span class="state">BUILD LOG</span></div>
+          <div class="tl__card">
+            <h3>Hands-on project work</h3>
+            <p class="tl__org mono">Prototypes &amp; models</p>
+            <ul class="tl__list">
+              <li>35 kW induction boiler — resonant tank &amp; IGBT power conversion</li>
+              <li>Flywheel energy-storage system for renewables</li>
+              <li>MCB demonstration model — overload &amp; short-circuit protection</li>
+              <li>Arduino ultrasonic radar with servo sweep</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="wire" aria-hidden="true"><svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path class="wire__base" d="M0 20H420L460 8H760L800 20H1200"/><path class="wire__pulse" pathLength="1000" d="M0 20H420L460 8H760L800 20H1200"/></svg></div>
+
+  <!-- ============================ CONTACT ============================ -->
+  <section class="sec" id="contact" data-section="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <header class="sec__head reveal">
+        <p class="sec__idx mono">05 / CONTACT</p>
+        <h2 id="contact-h">Let’s connect the grid</h2>
+        <p class="sec__lede">Open to conversations about internships, projects and power-engineering ideas.</p>
+      </header>
+      <div class="contact reveal">
+        <dl class="contact__list mono">
+          <div><dt>Email</dt><dd><a href="mailto:harshilkotadiya2007@gmail.com">harshilkotadiya2007@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+917878459385">+91 78784 59385</a></dd></div>
+          <div><dt>Location</dt><dd>Ahmedabad, Gujarat, India</dd></div>
+          <div><dt>Languages</dt><dd>English · Hindi · Gujarati</dd></div>
+        </dl>
+        <div class="contact__cta">
+          <a class="btn btn--primary" href="mailto:harshilkotadiya2007@gmail.com">Send an email</a>
+          <button class="btn" type="button" id="copyEmail" data-email="harshilkotadiya2007@gmail.com">Copy email</button>
+          <a class="btn" href="tel:+917878459385">Call</a>
+          <p class="copied mono" id="copyMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot mono">
+  <span>© <span id="year">2026</span> Harshil Kotadiya</span>
+  <span>B.E. Electrical Engineering · Ahmedabad, India</span>
+</footer>
+
+<script type="module" src="script3.js"></script>
+</body>
+</html>
